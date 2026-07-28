@@ -1,3 +1,6 @@
+#include "constants.h"
+#include "map.h"
+#include "maps/example.h"
 #include <mapper.h>
 #include <nes.h>
 #include <nesdoug.h>
@@ -156,8 +159,9 @@ int main() {
   set_vram_buffer();
   ppu_on_all();
 
+  upload_map(&example);
+
   for (;;) {
     ppu_wait_nmi();
-    update();
   }
 }
